@@ -14,11 +14,9 @@
   </script>
 
   <!-- Icons -->
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/inkwell/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#B9DB6A">
+  <meta name="theme-color" content="#FBFAF7">
 
   <!-- Social sharing -->
   <meta property="og:type" content="website">
@@ -35,310 +33,398 @@
   <meta name="twitter:description" content="A simple note-taking app you host yourself. Free and open source, from Fernlight.">
   <meta name="twitter:image" content="https://fernlightapps.com/assets/inkwell/desktop-light.jpg">
 
-  <!-- Fonts: Archivo (headlines and text) + Newsreader (serif accents) -->
+  <!-- Fonts: Fraunces (headlines) + Instrument Sans (text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,400&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
 
-  <link rel="stylesheet" href="/css/styles.css?v=54">
-  <script src="/js/main.js?v=54" defer></script>
+  <link rel="stylesheet" href="/css/inkwell.css?v=55">
+  <script src="/js/main.js?v=55" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <div class="nav-bar" data-nav>
-    <header class="nav">
-      <a class="brand" href="/" aria-label="Fernlight home"><span class="wordmark" aria-hidden="true">fernlight</span></a>
-      <nav aria-label="Inkwell">
+  <header class="nav" data-nav>
+    <div class="nav-in">
+      <a class="brand" href="/inkwell/" aria-label="Inkwell home">
+        <img src="/assets/inkwell/icon.svg" alt="" width="30" height="30">
+        <span>Inkwell</span>
+      </a>
+      <nav aria-label="Inkwell page">
         <ul class="nav-links">
-          <li><a href="#features">Features</a></li>
+          <li><a href="#write">Features</a></li>
           <li><a href="#install">Install</a></li>
-          <li><a href="#phone">On your phone</a></li>
-          <li><a href="#backups">Backups</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="https://github.com/sanitydub/inkwell/blob/main/docs/guide.md">Guide</a></li>
         </ul>
       </nav>
-      <a class="btn btn-ink btn-small nav-cta" href="#install">Get Inkwell</a>
-    </header>
-  </div>
+      <a class="pill" href="#install">Install Inkwell</a>
+    </div>
+  </header>
 
   <main id="main">
-    <!-- ===== Hero ===== -->
-    <section id="top" class="hero ik-hero" aria-labelledby="hero-title">
-      <div class="container">
-        <p class="eyebrow"><a href="/">A Fernlight app</a></p>
-        <span class="app-icon" aria-hidden="true"><img src="/assets/inkwell/icon.svg" alt="" width="44" height="44"></span>
-        <h1 id="hero-title" class="hero-title">Inkwell</h1>
-        <p class="kicker">Notes that live on your own server.</p>
-        <p class="lede">A simple note-taking app you host yourself. Write in a live view that formats as you type, find anything in an instant, and keep every note on your own server.</p>
-        <div class="hero-actions">
-          <a class="btn btn-ink" href="#install">Install Inkwell</a>
-          <a class="btn btn-line" href="https://github.com/sanitydub/inkwell">View on GitHub</a>
-        </div>
-        <p class="hero-meta">Version 1.1. Free and open source under AGPL-3.0.</p>
 
-        <!-- Hero visual: the real app, rising out of the page -->
-        <figure class="shot-hero">
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-copy">
+        <p class="meta">Version 1.1 · Free and open source</p>
+        <h1 id="hero-title" class="h1">For the notes you<br> <span class="under">mean to keep.<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 70 9, 160 6, 250 11 S 360 21, 396 12" fill="none" stroke="#2F44B5" stroke-width="7" stroke-linecap="round"/><path d="M30 24 C 120 15, 230 14, 330 19" fill="none" stroke="#2F44B5" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg></span></h1>
+        <p class="lede">Inkwell is a simple note-taking app you host yourself. Write in a live view that formats as you type, find anything in an instant, and keep every note on your own server.</p>
+        <div class="actions">
+          <a class="pill" href="#install">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            Install Inkwell
+          </a>
+          <a class="ghost" href="https://github.com/sanitydub/inkwell">View on GitHub</a>
+        </div>
+        <p class="kick">Runs with Docker on a PC, a server or a Raspberry Pi.</p>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-band" aria-hidden="true"></div>
+        <svg class="ribbon" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-40 330 C 120 250, 230 140, 330 210 C 430 280, 300 420, 210 360 C 130 305, 260 200, 420 260 C 600 330, 840 300, 1020 250 C 1180 205, 1260 120, 1200 90 C 1130 60, 1100 200, 1220 250 C 1310 290, 1400 250, 1480 220" fill="none" stroke="#2F44B5" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-40 330 C 120 250, 230 140, 330 210 C 430 280, 300 420, 210 360" fill="none" stroke="#24379A" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+          <circle cx="470" cy="200" r="7" fill="#2F44B5"/>
+          <circle cx="492" cy="182" r="4" fill="#2F44B5"/>
+          <circle cx="1290" cy="150" r="9" fill="#2F44B5"/>
+          <circle cx="1318" cy="176" r="4" fill="#2F44B5"/>
+        </svg>
+        <div class="wrap hero-shot">
           <div class="frame">
-            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="/assets/inkwell/desktop-light.jpg" width="2000" height="1194" alt="Inkwell on desktop: the note list, notebooks and tags in the sidebar, and a note called Spring planting plan open in the live view with its formatting toolbar.">
+            <div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="/assets/inkwell/desktop-light.jpg" width="2000" height="1194" alt="Inkwell on desktop: notebooks and tags in the sidebar, the note list, and a note open in the live view with its formatting toolbar.">
           </div>
-        </figure>
+        </div>
       </div>
     </section>
 
-    <div class="sheet">
+    <!-- ===== Statement ===== -->
+    <section class="statement" aria-labelledby="own-title">
+      <div class="wrap head reveal">
+        <h2 id="own-title" class="h2">Your notes are yours.<br> They should live with you.</h2>
+        <p class="lede">Most note apps keep your writing on someone else’s computer. Inkwell runs on yours, so every note, file and backup stays where you put it.</p>
+      </div>
 
-      <!-- ===== Features ===== -->
-      <section id="features" class="section" aria-labelledby="features-title">
-        <div class="container">
-          <div class="section-head reveal">
-            <h2 id="features-title" class="h-section">Everything you need to write, organise and find.</h2>
-            <p class="lede">Inkwell keeps the essentials close and stays out of your way.</p>
-          </div>
-
-          <ul class="feat-grid">
-            <li class="feat reveal">
-              <span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg></span>
-              <h3>Write</h3>
-              <p>One live view: Markdown formats as you type, with a toolbar for bold, highlights, headings, lists, checkboxes, links and tables. Paste or drop in images and files.</p>
-            </li>
-            <li class="feat reveal">
-              <span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h6v14H4zM14 5h6v6h-6zM14 15h6v4h-6z"/></svg></span>
-              <h3>Organise</h3>
-              <p>Notebooks, #tags, [[links]] between notes with backlinks, pins, and a Today note for each day.</p>
-            </li>
-            <li class="feat reveal">
-              <span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>
-              <h3>Find</h3>
-              <p>Full-text search across everything, or jump straight to a note by typing part of its title (Ctrl/⌘+P).</p>
-            </li>
-            <li class="feat reveal">
-              <span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>
-              <h3>Keep it safe</h3>
-              <p>Version history for every note, automatic daily backups of the whole server, and one-click export of everything.</p>
-            </li>
-            <li class="feat reveal">
-              <span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span>
-              <h3>Capture and import</h3>
-              <p>Save links, text and photos from Android’s Share menu or a browser button. Import from Markdown, Word, Obsidian or Joplin.</p>
-            </li>
-            <li class="feat reveal">
-              <span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.3 0 4 1.5 4.5 4"/></svg></span>
-              <h3>Share a server</h3>
-              <p>Family or a team can share one Inkwell. Everyone gets private notes, and admins manage accounts.</p>
-            </li>
-            <li class="feat reveal">
-              <span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="10" rx="1.5"/><path d="M7 19h5"/><rect x="17" y="8" width="5" height="11" rx="1.5"/></svg></span>
-              <h3>Use it anywhere</h3>
-              <p>Phone and desktop layouts, light and dark themes, and it installs to your phone’s home screen like an app.</p>
-            </li>
-            <li class="feat reveal">
-              <span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
-              <h3>Private by design</h3>
-              <p>No tracking and no outside requests. Your notes never leave your server.</p>
-            </li>
+      <!-- Example notes, laid out like pages -->
+      <ul class="sheets reveal" aria-hidden="true">
+        <li class="sheet">
+          <p class="meta">Garden</p>
+          <h3>Spring planting plan</h3>
+          <p><b>Beds.</b> Move the tomatoes to the south bed and try companion planting with basil.</p>
+          <p><span class="hl">Order seeds before March.</span></p>
+          <p>See <span class="wl">Seed order</span>.</p>
+          <span class="tag">#garden/veg</span>
+        </li>
+        <li class="sheet">
+          <p class="meta">Today</p>
+          <h3>Tuesday</h3>
+          <ul>
+            <li>Call about the boiler</li>
+            <li>Finish chapter 4</li>
+            <li>Water the seedlings</li>
           </ul>
+          <p>Linked from <span class="wl">Spring planting plan</span></p>
+        </li>
+        <li class="sheet">
+          <p class="meta">Work</p>
+          <h3>Q1 roadmap</h3>
+          <p>Themes, faster search, import from Joplin and Obsidian.</p>
+          <p><b>Open questions</b></p>
+          <ul>
+            <li>Sync engine timeline</li>
+            <li>Import sprint</li>
+          </ul>
+          <span class="tag">#work/planning</span>
+        </li>
+        <li class="sheet">
+          <p class="meta">Reading</p>
+          <h3>Books to read</h3>
+          <ul>
+            <li>The Overstory</li>
+            <li>Piranesi</li>
+            <li>A Psalm for the Wild-Built</li>
+          </ul>
+          <span class="tag">#reading</span>
+        </li>
+        <li class="sheet">
+          <p class="meta">Recipes</p>
+          <h3>Sunday soup</h3>
+          <p>Leeks, potatoes, stock. Blend half, keep half chunky.</p>
+          <span class="tag">#recipes</span>
+        </li>
+      </ul>
+
+      <div class="wrap points reveal">
+        <p class="point">
+          <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>
+          <span>No tracking and no outside requests. Your notes never leave your server.</span>
+        </p>
+        <p class="point">
+          <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>
+          <span>Leave any time. Export everything as Markdown that Obsidian and most note apps can open.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Write the way you think ===== -->
+    <section id="write" class="write" aria-labelledby="write-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="panel reveal">
+            <h2 id="write-title" class="h2">Write the way<br> you think.</h2>
+            <p class="body">One live view. Markdown formats as you type, and the symbols only show on the line you’re editing.</p>
+            <ul class="feat-list">
+              <li>
+                <h3 class="h3">Formats as you type</h3>
+                <p class="body">A toolbar for bold, highlights, headings, lists, checkboxes, links and tables. Paste or drop in images and files.</p>
+              </li>
+              <li>
+                <h3 class="h3">Notes that link up</h3>
+                <p class="body">Notebooks, #tags, pins, and [[links]] between notes, with backlinks so you can see what points where.</p>
+              </li>
+              <li>
+                <h3 class="h3">A page for each day</h3>
+                <p class="body">The Today note gives every day its own page, one click away.</p>
+              </li>
+              <li>
+                <h3 class="h3">Find it again</h3>
+                <p class="body">Full-text search, or jump to any note by typing part of its title (Ctrl/⌘+P).</p>
+              </li>
+              <li>
+                <h3 class="h3">Bring your notes</h3>
+                <p class="body">Import from Markdown files, Word documents, Obsidian or Joplin.</p>
+              </li>
+            </ul>
+            <a class="pill" href="#install">Install Inkwell</a>
+          </div>
+          <div class="art reveal">
+            <svg class="art-swash" viewBox="0 0 500 500" aria-hidden="true"><path d="M20 330 C 120 200, 260 160, 300 250 C 330 320, 230 360, 220 290 C 210 220, 360 140, 480 190" fill="none" stroke="#C9CFEE" stroke-width="34" stroke-linecap="round"/></svg>
+            <div class="phone">
+              <img src="/assets/inkwell/mobile-note.jpg" width="780" height="1688" loading="lazy" alt="A note open on a phone in dark mode, with formatting, a highlight and an image.">
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ===== Gallery ===== -->
-      <section id="look" class="section" aria-labelledby="look-title">
-        <div class="container">
-          <div class="section-head reveal">
-            <h2 id="look-title" class="h-section">Light or dark. Desk or phone.</h2>
-          </div>
-          <div class="gallery reveal">
-            <figure class="g-wide">
-              <div class="frame frame-dark">
-                <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-                <img src="/assets/inkwell/desktop-dark.jpg" width="2000" height="1194" loading="lazy" alt="Inkwell in dark mode, showing a note with its Linked from list open.">
-              </div>
-              <figcaption>Dark theme, with a note’s backlinks open.</figcaption>
-            </figure>
-            <figure class="g-phones">
-              <div class="g-pair">
-                <img class="phone-shot" src="/assets/inkwell/mobile-list.jpg" width="780" height="1688" loading="lazy" alt="The Inkwell note list on a phone.">
-                <img class="phone-shot" src="/assets/inkwell/mobile-note.jpg" width="780" height="1688" loading="lazy" alt="A note open on a phone, in dark mode.">
-              </div>
-              <figcaption>On a phone, in light and dark.</figcaption>
-            </figure>
-          </div>
+    <!-- ===== Kept for good ===== -->
+    <section class="keep" aria-labelledby="keep-title">
+      <div class="wrap">
+        <div class="head reveal">
+          <h2 id="keep-title" class="h2">Written once. <span class="under">Kept for good.<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 90 8, 200 8, 290 13 S 370 20, 396 14" fill="none" stroke="#2F44B5" stroke-width="6" stroke-linecap="round"/></svg></span></h2>
+          <p class="lede">Capture from anywhere, keep every version, and back up the whole server without thinking about it.</p>
         </div>
-      </section>
+        <ul class="trio">
+          <li class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <div class="mini-share">
+                <span class="meta">Share to</span>
+                <span class="app"><img src="/assets/inkwell/icon.svg" alt="" width="28" height="28">Inkwell</span>
+                <hr>
+                <span class="sub">Save to Inkwell</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="kick">From Android’s Share menu or a browser button</span>
+              <h3 class="h3">Capture</h3>
+              <p class="body">Save links, text and photos from other apps. Inkwell shows what’s about to be saved and lets you pick a title and notebook first.</p>
+            </div>
+          </li>
+          <li class="card reveal">
+            <div class="card-art" aria-hidden="true">
+              <div class="mini-history">
+                <div class="now"><span>Today, 9:40</span><b>Current</b></div>
+                <div class="pick"><span>Yesterday, 18:02</span><span>Restore</span></div>
+                <div><span>Monday, 11:15</span></div>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="kick">Every note, every change</span>
+              <h3 class="h3">Version history</h3>
+              <p class="body">Compare any earlier version with the note now, and restore it in a click.</p>
+            </div>
+          </li>
+          <li class="card reveal">
+            <div class="card-art card-art-dark" aria-hidden="true">
+              <img src="/assets/inkwell/desktop-dark.jpg" width="2000" height="1194" loading="lazy" alt="">
+            </div>
+            <div class="card-body">
+              <span class="kick">Once a day, kept 7 deep</span>
+              <h3 class="h3">Automatic backups</h3>
+              <p class="body">Notes, accounts, history and files, backed up daily. Admins can back up now or download any backup from Settings.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-      <!-- ===== Install ===== -->
-      <section id="install" class="section" aria-labelledby="install-title">
-        <div class="container">
-          <div class="section-head reveal">
-            <h2 id="install-title" class="h-section">Install it in four steps.</h2>
-            <p class="lede">You need a computer or server that’s always on, with <a href="https://docs.docker.com/get-docker/">Docker</a> installed. Inkwell runs on regular PCs and servers, and on boards like the Raspberry Pi.</p>
-          </div>
-
-          <ol class="install reveal">
-            <li>
-              <h3>Download the two setup files into a new folder</h3>
+    <!-- ===== Install ===== -->
+    <section id="install" class="install" aria-labelledby="install-title">
+      <div class="wrap wrap-narrow">
+        <div class="head reveal">
+          <h2 id="install-title" class="h2">Set up in four steps.</h2>
+          <p class="lede">You need a computer or server that’s always on, with <a href="https://docs.docker.com/get-docker/">Docker</a> installed. Inkwell runs on regular PCs and servers, and on boards like the Raspberry Pi.</p>
+        </div>
+        <ol class="steps reveal">
+          <li>
+            <span class="num" aria-hidden="true">1</span>
+            <div class="step-main">
+              <h3 class="h3">Download the two setup files into a new folder</h3>
               <div class="code">
                 <pre id="cmd-download"><code>mkdir inkwell &amp;&amp; cd inkwell
 curl -fsSLO https://raw.githubusercontent.com/sanitydub/inkwell/main/docker-compose.yml
 curl -fsSL -o .env https://raw.githubusercontent.com/sanitydub/inkwell/main/.env.docker.example</code></pre>
                 <button class="copy-btn" type="button" data-copy="cmd-download">Copy</button>
               </div>
-            </li>
-            <li>
-              <h3>Set your address</h3>
-              <p>Open <code>.env</code> in a text editor and set <code>INKWELL_ORIGIN</code> to the address you’ll type to reach Inkwell, such as <code>http://192.168.1.20:3000</code>.</p>
-            </li>
-            <li>
-              <h3>Start it</h3>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">2</span>
+            <div class="step-main">
+              <h3 class="h3">Set your address</h3>
+              <p class="body">Open <code>.env</code> in a text editor and set <code>INKWELL_ORIGIN</code> to the address you’ll type to reach Inkwell, such as <code>http://192.168.1.20:3000</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">3</span>
+            <div class="step-main">
+              <h3 class="h3">Start it</h3>
               <div class="code">
                 <pre id="cmd-start"><code>docker compose up -d</code></pre>
                 <button class="copy-btn" type="button" data-copy="cmd-start">Copy</button>
               </div>
-            </li>
-            <li>
-              <h3>Create your account</h3>
-              <p>Open that address and sign up. The first account becomes the admin.</p>
-            </li>
-          </ol>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">4</span>
+            <div class="step-main">
+              <h3 class="h3">Create your account</h3>
+              <p class="body">Open that address and sign up. The first account becomes the admin.</p>
+            </div>
+          </li>
+        </ol>
 
-          <div class="callouts reveal">
-            <div class="callout">
-              <h3>Invite-only</h3>
-              <p>Once everyone who needs an account has one, set <code>ALLOW_REGISTRATION=false</code> in <code>.env</code> and run <code>docker compose up -d</code> again. Admins can still add people from Settings.</p>
-            </div>
-            <div class="callout">
-              <h3>Reach it from anywhere</h3>
-              <p>To use Inkwell outside your home network, or to install it on a phone, serve it over HTTPS. <a href="https://github.com/sanitydub/inkwell/blob/main/docs/configuration.md#https">Setup and configuration</a> shows how.</p>
-            </div>
-            <div class="callout">
-              <h3>Upgrading</h3>
-              <p>Read the <a href="https://github.com/sanitydub/inkwell/releases">release notes</a>, then run these in your <code>inkwell</code> folder. Your notes carry over. To go back to an earlier release, set <code>INKWELL_VERSION</code> to it in <code>.env</code> and run the same two commands.</p>
-              <div class="code code-sm">
-                <pre id="cmd-upgrade"><code>docker compose pull
+        <div class="notes">
+          <div class="note reveal">
+            <h3 class="h3">Invite-only</h3>
+            <p class="body">Once everyone has an account, set <code>ALLOW_REGISTRATION=false</code> in <code>.env</code> and run <code>docker compose up -d</code> again. Admins can still add people from Settings.</p>
+          </div>
+          <div class="note reveal">
+            <h3 class="h3">Reach it from anywhere</h3>
+            <p class="body">To use Inkwell outside your home network, or to install it on a phone, serve it over HTTPS. <a href="https://github.com/sanitydub/inkwell/blob/main/docs/configuration.md#https">The setup guide</a> shows how.</p>
+          </div>
+          <div class="note reveal">
+            <h3 class="h3">Upgrading</h3>
+            <p class="body">Read the <a href="https://github.com/sanitydub/inkwell/releases">release notes</a>, then in your <code>inkwell</code> folder:</p>
+            <div class="code">
+              <pre id="cmd-upgrade"><code>docker compose pull
 docker compose up -d</code></pre>
-                <button class="copy-btn" type="button" data-copy="cmd-upgrade">Copy</button>
-              </div>
+              <button class="copy-btn" type="button" data-copy="cmd-upgrade">Copy</button>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ===== Phone ===== -->
-      <section id="phone" class="section" aria-labelledby="phone-title">
-        <div class="container">
-          <div class="split reveal">
-            <div class="phone-art">
-              <img class="phone-shot" src="/assets/inkwell/mobile-note.jpg" width="780" height="1688" loading="lazy" alt="Inkwell installed on a phone, with a note open in dark mode.">
-            </div>
-            <div class="split-copy">
-              <h2 id="phone-title" class="h-section">On your phone, like an app.</h2>
-              <p class="serif">Open Inkwell on your phone, then add it to your home screen. It gets its own icon and opens full-screen.</p>
-              <ul class="how-to">
-                <li><strong>iPhone or iPad</strong><span>In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</span></li>
-                <li><strong>Android</strong><span>In Chrome, tap <b>⋮</b>, then <b>Install app</b>. A long press on the icon offers <b>New note</b> and <b>Today’s note</b>, and Inkwell joins the <b>Share</b> menu, so you can save links, text and photos from other apps.</span></li>
-                <li><strong>Any browser</strong><span>Drag the <b>Save to Inkwell</b> button from <b>Settings → Quick capture</b> to your bookmarks bar. Click it on any web page to save its title and address, plus any text you’ve selected. On an iPhone or iPad, use this in Safari, since Apple doesn’t let web apps join the Share menu.</span></li>
-              </ul>
-              <p class="fine">Your notes stay on your server and are never stored on the phone. Installing needs HTTPS; over plain <code>http://</code>, the icon opens like a bookmark.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+    <!--
+      ===== Letter from the maker (ready, not shown yet) =====
+      Fill in the name and the reason, then remove this comment wrapper.
 
-      <!-- ===== Backups ===== -->
-      <section id="backups" class="section" aria-labelledby="backups-title">
-        <div class="container">
-          <div class="section-head reveal">
-            <h2 id="backups-title" class="h-section">Your notes, safe and portable.</h2>
-          </div>
-          <div class="duo reveal">
-            <div class="duo-card">
-              <h3 class="h-sub">Automatic backups</h3>
-              <p>Inkwell backs up everything (notes, accounts, history and files) once a day, and keeps the newest 7. Admins can <b>Back up now</b> or download any backup from <b>Settings → Backups</b>.</p>
-              <p>Backups are saved next to your notes, so download one now and then, or <a href="https://github.com/sanitydub/inkwell/blob/main/docs/configuration.md#backups">point them at another disk</a>.</p>
-            </div>
-            <div class="duo-card">
-              <h3 class="h-sub">Take them anywhere</h3>
-              <p>Use <b>Export all notes</b> at the bottom of the sidebar. You get a zip of Markdown files that Obsidian and most note apps can open.</p>
-              <p>No lock-in: your notes are plain text you can take with you.</p>
-            </div>
-          </div>
+    <section class="letter-wrap" aria-labelledby="letter-title">
+      <div class="wrap">
+        <h2 id="letter-title" class="h2 center" style="margin-bottom: 48px">Why Inkwell exists</h2>
+        <div class="letter reveal">
+          <p class="serif" style="font-size: 22px; color: #1A1D29">Hi, I’m [YOUR NAME].</p>
+          <p>[One or two lines on why you built Inkwell.]</p>
+          <p>So Inkwell is deliberately simple. It runs on a machine you own, makes no outside requests, and stores everything as notes you can export as plain Markdown whenever you like.</p>
+          <p>It’s free and open source under AGPL-3.0. If something’s missing or broken, open an issue on GitHub.</p>
+          <p class="serif" style="font-style: italic; margin: 32px 0 0">[YOUR NAME], Fernlight</p>
         </div>
-      </section>
+      </div>
+    </section>
+    -->
 
-      <!-- ===== Learn more ===== -->
-      <section id="docs" class="section" aria-labelledby="docs-title">
-        <div class="container">
-          <div class="section-head reveal">
-            <h2 id="docs-title" class="h-section">Learn more.</h2>
-          </div>
-          <ul class="doc-links reveal">
-            <li><a href="https://github.com/sanitydub/inkwell/blob/main/docs/guide.md"><strong>User guide</strong><span>Formatting, keyboard shortcuts, the Today note, version history, importing and Settings.</span></a></li>
-            <li><a href="https://github.com/sanitydub/inkwell/blob/main/docs/configuration.md"><strong>Setup and configuration</strong><span>Every setting, HTTPS, running without Docker, and backups in depth.</span></a></li>
-            <li><a href="https://github.com/sanitydub/inkwell/blob/main/docs/api.md"><strong>API</strong><span>Use your notes from scripts and other apps with personal API tokens.</span></a></li>
-            <li><a href="https://github.com/sanitydub/inkwell/blob/main/docs/development.md"><strong>Development</strong><span>Build, test and release Inkwell.</span></a></li>
-          </ul>
-          <p class="license reveal">Inkwell is free software under the <a href="https://github.com/sanitydub/inkwell/blob/main/LICENSE">GNU Affero General Public License v3.0 or later</a>.</p>
+    <!-- ===== Questions ===== -->
+    <section id="faq" class="faq-wrap" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="head center reveal">
+          <h2 id="faq-title" class="h2">Questions</h2>
         </div>
-      </section>
+        <div class="faq reveal">
+          <details open>
+            <summary>Is Inkwell free?</summary>
+            <div class="a"><p class="body">Yes. It’s free and open source under the <a href="https://github.com/sanitydub/inkwell/blob/main/LICENSE">GNU Affero General Public License v3.0 or later</a>. You run it on your own hardware, so there’s no subscription.</p></div>
+          </details>
+          <details>
+            <summary>What do I need to run it?</summary>
+            <div class="a"><p class="body">A computer or server that’s always on, with Docker installed. It runs on regular PCs and servers, and on boards like the Raspberry Pi. <a href="#install">Setup takes four steps.</a></p></div>
+          </details>
+          <details>
+            <summary>Can I use it on my phone?</summary>
+            <div class="a">
+              <p class="body">Yes. Open Inkwell on your phone and add it to your home screen. It gets its own icon and opens full-screen.</p>
+              <p class="body"><b>iPhone or iPad:</b> in Safari, tap Share, then Add to Home Screen. <b>Android:</b> in Chrome, tap ⋮, then Install app. A long press on the icon offers New note and Today’s note, and Inkwell joins the Share menu.</p>
+              <p class="body">Installing needs HTTPS. Your notes stay on your server and are never stored on the phone.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I save things from other apps?</summary>
+            <div class="a"><p class="body">On Android, share a page, text or photos and pick Inkwell. In any browser, drag the Save to Inkwell button from Settings → Quick capture to your bookmarks bar, then click it on any page to save its title and address, plus any text you’ve selected. On an iPhone or iPad, use the browser button in Safari.</p></div>
+          </details>
+          <details>
+            <summary>Can I share it with my family or team?</summary>
+            <div class="a"><p class="body">Yes. Everyone gets their own private notes, and admins manage accounts. Turn off sign-ups to make it invite-only.</p></div>
+          </details>
+          <details>
+            <summary>How do backups work?</summary>
+            <div class="a"><p class="body">Inkwell backs up everything (notes, accounts, history and files) once a day and keeps the newest 7. Admins can back up now or download any backup from Settings → Backups. Backups sit next to your notes, so download one now and then, or <a href="https://github.com/sanitydub/inkwell/blob/main/docs/configuration.md#backups">point them at another disk</a>.</p></div>
+          </details>
+          <details>
+            <summary>What if I want to leave?</summary>
+            <div class="a"><p class="body">Use Export all notes at the bottom of the sidebar. You get a zip of Markdown files that Obsidian and most note apps can open.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
 
-      <!-- ===== Updates signup ===== -->
-      <section id="updates" class="section section-last" aria-labelledby="updates-title">
-        <div class="container">
-          <div class="night reveal">
-            <h2 id="updates-title" class="h-section">Hear about new versions.</h2>
-            <p class="lede">Get an email when Inkwell or our next app ships something new. Nothing else in between.</p>
-            <!-- Signups go to Buttondown. See README.md → "Updates form". -->
-            <form class="form" data-signup novalidate method="post" target="_blank" action="https://buttondown.com/api/emails/embed-subscribe/sanitydub">
-              <input type="hidden" name="embed" value="1">
-              <label class="visually-hidden" for="email">Email address</label>
-              <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-              <button class="btn btn-fern" type="submit">Subscribe</button>
-            </form>
-            <p class="form-status" data-form-status role="status" aria-live="polite"></p>
-            <p class="form-note">No spam. Only Fernlight news. Unsubscribe any time.</p>
-          </div>
+    <!-- ===== Closing + updates ===== -->
+    <section id="updates" class="closing" aria-labelledby="closing-title">
+      <div class="wrap closing-in reveal">
+        <img class="closing-icon" src="/assets/inkwell/icon.svg" alt="" width="64" height="64">
+        <h2 id="closing-title" class="h2">Start a notebook <span class="under">of your own.<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 80 9, 190 7, 280 12 S 370 21, 396 13" fill="none" stroke="#2F44B5" stroke-width="6" stroke-linecap="round"/></svg></span></h2>
+        <div class="actions">
+          <a class="pill" href="#install">Install Inkwell</a>
+          <a class="ghost" href="https://github.com/sanitydub/inkwell/releases">Release notes</a>
         </div>
-      </section>
-    </div>
+
+        <div class="signup">
+          <p class="body">Get an email when a new version ships. Nothing else in between.</p>
+          <!-- Signups go to Buttondown. See README.md → "Updates form". -->
+          <form class="form" data-signup novalidate method="post" target="_blank" action="https://buttondown.com/api/emails/embed-subscribe/sanitydub">
+            <input type="hidden" name="embed" value="1">
+            <label class="visually-hidden" for="email">Email address</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <button class="pill" type="submit">Subscribe</button>
+          </form>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+          <p class="form-note">No spam. Unsubscribe any time.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <p class="footer-tag">An independent app studio building beautiful, dependable everyday apps, with AI and with care.</p>
-        <div class="footer-cols">
-          <nav class="footer-col" aria-labelledby="f-inkwell">
-            <h2 id="f-inkwell">Inkwell</h2>
-            <ul>
-              <li><a href="#features">Features</a></li>
-              <li><a href="#install">Install</a></li>
-              <li><a href="https://github.com/sanitydub/inkwell">GitHub</a></li>
-              <li><a href="https://github.com/sanitydub/inkwell/releases">Release notes</a></li>
-            </ul>
-          </nav>
-          <nav class="footer-col" aria-labelledby="f-studio">
-            <h2 id="f-studio">Studio</h2>
-            <ul>
-              <li><a href="/">Home</a></li>
-              <li><a href="/#how">How we build</a></li>
-              <li><a href="/#ai">Built with AI</a></li>
-              <li><a href="/#about">About</a></li>
-            </ul>
-          </nav>
-          <div class="footer-col">
-            <h2>Contact</h2>
-            <ul>
-              <li><a href="mailto:hello@fernlightapps.com">hello@fernlightapps.com</a></li>
-              <li><a href="#updates">Get updates</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <p class="footer-mark" aria-hidden="true"><span class="wordmark">fernlight</span></p>
-      <div class="footer-bottom">
-        <p>© <span data-year>2026</span> Fernlight</p>
-        <p>Designed and built with AI, finished by hand.</p>
-      </div>
+    <div class="footer-in">
+      <p>Inkwell is made by <a href="/"><b>Fernlight</b></a>. © <span data-year>2026</span></p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/sanitydub/inkwell">GitHub</a></li>
+        <li><a href="https://github.com/sanitydub/inkwell/blob/main/docs/guide.md">User guide</a></li>
+        <li><a href="https://github.com/sanitydub/inkwell/blob/main/docs/configuration.md">Setup guide</a></li>
+        <li><a href="https://github.com/sanitydub/inkwell/blob/main/docs/api.md">API</a></li>
+        <li><a href="https://github.com/sanitydub/inkwell/releases">Release notes</a></li>
+        <li><a href="mailto:hello@fernlightapps.com">Contact</a></li>
+      </ul>
     </div>
   </footer>
 </body>
