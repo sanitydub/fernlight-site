@@ -2,9 +2,10 @@
    Fernlight: behaviour
    1. Sticky nav: scroll offset and background once scrolled
    2. Fade sections in as they scroll into view
-   3. Inkwell preview: Write / Split / Read switch
+   3. Inkwell preview: Live / Show Markdown switch
    4. Updates signup form (Buttondown)
-   5. Footer year
+   5. Copy buttons on code blocks (Inkwell page)
+   6. Footer year
    ========================================================================== */
 (function () {
   'use strict';
@@ -43,7 +44,7 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- 3. Inkwell preview: Write / Split / Read ---------- */
+  /* ---------- 3. Inkwell preview: Live / Show Markdown ---------- */
   var ink = document.querySelector('[data-ink]');
   if (ink) {
     var views = ink.querySelectorAll('button[data-view]');
@@ -80,7 +81,37 @@
     });
   }
 
-  /* ---------- 5. Footer year ---------- */
+  /* ---------- 5. Copy buttons on code blocks (Inkwell page) ---------- */
+  // Uses the Clipboard API, falls back to the older copy command, and if both
+  // are blocked, selects the command so the visitor can copy it themselves.
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var source = document.getElementById(btn.getAttribute('data-copy'));
+      if (!source) return;
+      var done = function (label) {
+        btn.textContent = label;
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+      };
+      var fallback = function () {
+        var range = document.createRange();
+        range.selectNodeContents(source);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        if (ok) sel.removeAllRanges();
+        done(ok ? 'Copied' : 'Selected');
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(source.textContent).then(function () { done('Copied'); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+
+  /* ---------- 6. Footer year ---------- */
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
