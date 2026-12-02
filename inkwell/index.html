@@ -40,8 +40,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 
-  <link rel="stylesheet" href="/css/styles.css?v=53">
-  <script src="/js/main.js?v=53" defer></script>
+  <link rel="stylesheet" href="/css/styles.css?v=54">
+  <script src="/js/main.js?v=54" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -74,7 +74,7 @@
           <a class="btn btn-ink" href="#install">Install Inkwell</a>
           <a class="btn btn-line" href="https://github.com/sanitydub/inkwell">View on GitHub</a>
         </div>
-        <p class="hero-meta">Version 1.0. Free and open source under AGPL-3.0.</p>
+        <p class="hero-meta">Version 1.1. Free and open source under AGPL-3.0.</p>
 
         <!-- Hero visual: the real app, rising out of the page -->
         <figure class="shot-hero">
@@ -119,8 +119,8 @@
             </li>
             <li class="feat reveal">
               <span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span>
-              <h3>Bring your notes</h3>
-              <p>Import from Markdown files, Word documents, Obsidian or Joplin.</p>
+              <h3>Capture and import</h3>
+              <p>Save links, text and photos from Android’s Share menu or a browser button. Import from Markdown, Word, Obsidian or Joplin.</p>
             </li>
             <li class="feat reveal">
               <span class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.3 0 4 1.5 4.5 4"/></svg></span>
@@ -212,7 +212,7 @@ curl -fsSL -o .env https://raw.githubusercontent.com/sanitydub/inkwell/main/.env
             </div>
             <div class="callout">
               <h3>Upgrading</h3>
-              <p>Read the <a href="https://github.com/sanitydub/inkwell/releases">release notes</a>, then run these in your <code>inkwell</code> folder. Your notes carry over.</p>
+              <p>Read the <a href="https://github.com/sanitydub/inkwell/releases">release notes</a>, then run these in your <code>inkwell</code> folder. Your notes carry over. To go back to an earlier release, set <code>INKWELL_VERSION</code> to it in <code>.env</code> and run the same two commands.</p>
               <div class="code code-sm">
                 <pre id="cmd-upgrade"><code>docker compose pull
 docker compose up -d</code></pre>
@@ -235,7 +235,8 @@ docker compose up -d</code></pre>
               <p class="serif">Open Inkwell on your phone, then add it to your home screen. It gets its own icon and opens full-screen.</p>
               <ul class="how-to">
                 <li><strong>iPhone or iPad</strong><span>In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</span></li>
-                <li><strong>Android</strong><span>In Chrome, tap <b>⋮</b>, then <b>Install app</b>. A long press on the icon offers <b>New note</b> and <b>Today’s note</b>.</span></li>
+                <li><strong>Android</strong><span>In Chrome, tap <b>⋮</b>, then <b>Install app</b>. A long press on the icon offers <b>New note</b> and <b>Today’s note</b>, and Inkwell joins the <b>Share</b> menu, so you can save links, text and photos from other apps.</span></li>
+                <li><strong>Any browser</strong><span>Drag the <b>Save to Inkwell</b> button from <b>Settings → Quick capture</b> to your bookmarks bar. Click it on any web page to save its title and address, plus any text you’ve selected. On an iPhone or iPad, use this in Safari, since Apple doesn’t let web apps join the Share menu.</span></li>
               </ul>
               <p class="fine">Your notes stay on your server and are never stored on the phone. Installing needs HTTPS; over plain <code>http://</code>, the icon opens like a bookmark.</p>
             </div>
