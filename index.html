@@ -6,7 +6,12 @@
   <title>Fernlight | Beautiful apps that actually work</title>
   <meta name="description" content="Fernlight is an independent app studio designing and building everyday apps. We use AI to move faster, and people to make every decision that matters.">
   <link rel="canonical" href="https://fernlightapps.com/">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    // Start at the top on reload in every browser (Chromium and Firefox otherwise
+    // restore the old scroll position, so the hero animation plays off-screen)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  </script>
 
   <!-- Icons -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -34,8 +39,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 
-  <link rel="stylesheet" href="css/styles.css?v=52">
-  <script src="js/main.js?v=52" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=53">
+  <script src="js/main.js?v=53" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
