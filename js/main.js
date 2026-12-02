@@ -1,5 +1,6 @@
 /* ==========================================================================
    Fernlight: behaviour
+   0. Start at the top on reload
    1. Sticky nav: scroll offset and background once scrolled
    2. Fade sections in as they scroll into view
    3. Inkwell preview: Live / Show Markdown switch
@@ -11,6 +12,15 @@
   'use strict';
 
   var root = document.documentElement;
+
+  /* ---------- 0. Reload → back to the top ---------- */
+  // A reload always starts at the top so the hero animation is seen. A fresh
+  // visit to a link like /#install still jumps to that section.
+  var navEntry = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (navEntry && navEntry.type === 'reload' && location.hash) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
   /* ---------- 1. Nav ---------- */
   var navBar = document.querySelector('[data-nav]');
